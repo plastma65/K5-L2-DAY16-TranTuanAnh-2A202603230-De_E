@@ -27,7 +27,9 @@ Bài gồm hai phần:
 
 ---
 
-## Vấn đề và nghiên cứu
+## Khung báo cáo nộp bài
+
+### Vấn đề và nghiên cứu
 
 **Phạm vi.** Dự án cần nhãn 2D theo guideline riêng gồm 3 lớp `person`, `cyclist`, `car` và vùng bỏ qua. Nguồn ngoài là COCO 2017 với 80 lớp, box `xywh`, vùng đám đông `iscrowd`.
 
@@ -47,7 +49,7 @@ Một bộ quy tắc có thứ tự (guideline v1, R1–R8) sẽ khớp kết qu
 
 **Lý do chọn phương pháp.** Bài không cần huấn luyện và không cần GPU. Quy tắc minh bạch, truy vết được bằng mã lý do (R1–R8) trên từng dòng. Lớp kiểm toàn vẹn R8 là góc **AI security**: nhãn bị sửa hoặc chèn vào chuỗi cung ứng dữ liệu phải bị chặn trước khi vào tập huấn luyện.
 
-## Dữ liệu và quyền sử dụng
+### Dữ liệu và quyền sử dụng
 
 **Lõi đề E:**
 - **80 ảnh** COCO val2017, tổng **686 nhãn nguồn** thuộc 6 lớp: person 481, car 97, motorcycle 52, bicycle 25, truck 16, bus 15. Trong đó có 23 vùng `iscrowd`.
@@ -68,7 +70,7 @@ Một bộ quy tắc có thứ tự (guideline v1, R1–R8) sẽ khớp kết qu
 - **VF3D:** 15 frame dữ liệu VinFast của khóa học, dùng cuboid do chính mình sửa ở Day 14 (`ref_A`, `ref_B`).
 - Dữ liệu VinFast **không commit** (`cvat_scenario/pack/` nằm trong `.gitignore`) và không chia sẻ ra ngoài lớp, theo quy định của khóa. Repo chỉ chứa số đếm và checksum.
 
-## Cài đặt và chạy lại
+### Cài đặt và chạy lại
 
 Python 3.11.9, `pillow==13.0.0`, `cvat-sdk==2.74.1` (CVAT local v2.74.1). Seed: chọn mẫu 16, chèn nhãn hỏng 17.
 
@@ -97,9 +99,9 @@ python cvat_scenario\ingest_check.py --host http://localhost:8080 --user <tên>
 
 **Bước chạy lại khi demo:** vào CVAT, kéo lệch hoặc xóa một box ở task `D16-2A202603230-COCO-b2`, rồi chạy lại `ingest_check.py`. Unit đó chuyển từ `OK` sang `OBJECT_DIFF`.
 
-## Đối chứng và kết quả
+### Đối chứng và kết quả
 
-### Lõi đề E — baseline và proposed
+#### Lõi đề E — baseline và proposed
 
 **Điều kiện so sánh:**
 - Hai cách chạy trên cùng 686 nhãn nguồn đã đóng băng (sha256 trong `work/integrity.json`) và cùng 12 nhãn chèn.
@@ -132,7 +134,7 @@ Các nhãn chèn gồm 4 loại, mỗi loại 3 nhãn: box nằm ngoài ảnh, c
 
 Bằng chứng nằm ở: `evidence/summary.csv`, `evidence/annotations.csv` (cột `reason` ghi mã quy tắc), `evidence/failures.csv` và `evidence/overlays/`. Màu overlay: đỏ = baseline, xanh lá = proposed, xanh dương = expected.
 
-### Kịch bản CVAT — phát hiện lỗi người khi nhập liệu
+#### Kịch bản CVAT — phát hiện lỗi người khi nhập liệu
 
 **Điều kiện:**
 - 9 unit nhập liệu (3 bộ, mỗi bộ 3 lô), mỗi unit là một task CVAT.
@@ -160,7 +162,7 @@ Bằng chứng nằm ở: `evidence/summary.csv`, `evidence/annotations.csv` (c�
 
 Baseline bắt 0/6 vì "sót 1 file" và "trùng 1 file" bù trừ nhau, tổng vẫn đủ 9 task. Các lỗi còn lại không đổi số frame. Nhãn chủ yếu là chữ và số, nên **đếm file không đủ**, phải đối soát nội dung. Hướng xử lý từng loại lỗi nằm trong `cvat_scenario/RUNBOOK.md`.
 
-## Phân tích lỗi và bước tiếp theo
+### Phân tích lỗi và bước tiếp theo
 
 **1. Heuristic "người ngồi trên xe" chỉ dựa vào hình học (8/12 ca sai của proposed).**
 - Proposed coi người là đang ngồi xe khi chân người nằm trong box xe và phần giao chiếm từ 20% diện tích người trở lên.
@@ -200,7 +202,7 @@ Baseline bắt 0/6 vì "sót 1 file" và "trùng 1 file" bù trừ nhau, tổng 
 - Tool CVAT chỉ gọi tên được các lỗi có trong thư viện chữ ký; lỗi lạ sẽ rơi vào `OBJECT_DIFF` để người duyệt.
 - Kiểm toàn vẹn R8 không bắt được kiểu đầu độc tinh vi như **đổi lớp trên box thật** (car → person, box giữ nguyên). Muốn bắt cần đối chiếu với dự đoán của mô hình, đó là hướng QC có mô hình hỗ trợ.
 
-## Demo và đóng góp
+### Demo và đóng góp
 
 **Đóng góp:** Trần Tuấn Anh làm toàn bộ: chọn đề, đặt guideline v1, chốt kỳ vọng 51 ca biên bằng mắt, chạy pipeline, dựng kịch bản và chạy trên CVAT local, phân tích kết quả. Có dùng trợ lý AI để viết mã; phương pháp và từng quyết định trong bài đều do mình nắm và giải thích được.
 
