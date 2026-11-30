@@ -1,0 +1,29 @@
+{
+  "instances_val2017_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "source_subset_sha256": "c066c46919c0fb2b5be7f355fc6a3f15de5e67f594ae1e4a56ca93de74c8d3d8",
+  "prepared_on": "2026-11-30",
+  "expected_corrections": [
+    {
+      "at": "2026-11-30T17:27:11",
+      "annotation_id": "ann-1217950",
+      "line": 4,
+      "before": {
+        "exp_status": "converted",
+        "exp_target_class": "cyclist",
+        "exp_ignore": "false",
+        "exp_box_from": "union",
+        "exp_reason": "đang đạp xe (TTA xem ảnh)"
+      },
+      "after": {
+        "exp_status": "converted",
+        "exp_target_class": "person",
+        "exp_box_from": "clip"
+      },
+      "reason": "Người chốt nhìn nhầm box: box đỏ là người áo đen đi bộ, không phải người áo cam cạnh xe đạp. Phát hiện khi đối chiếu overlay sau lần chạy 1.",
+      "previous_expected_sha256": "9bf7e4076f18c0bb4ebdd035374b23acc49bfe620f5d86a76f36d15996a1a242",
+      "previous_frozen_at": "2026-11-30T17:23:43"
+    }
+  ],
+  "expected_sha256": "f4429c15d53c6ceeae94598b630c47da9dd9e394bf5af4e0a64f2735c66d66d5",
+  "expected_frozen_at": "2026-11-30T17:27:21"
+}

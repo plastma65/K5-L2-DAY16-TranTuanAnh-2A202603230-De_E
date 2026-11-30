@@ -1,0 +1,12 @@
+unit_id,task_name,task_ids,finding,severity,detail,prior_check,action
+COCO-b1,D16-2A202603230-COCO-b1,"33,34",DUPLICATE,trung bình,2 task cùng tên,,Giữ task có id nhỏ nhất nếu khớp fingerprint; đổi tên task còn lại thành *_DUP và khóa; chỉ xóa sau khi người duyệt xác nhận; ghi sự cố.
+COCO-b1,D16-2A202603230-COCO-b1,33,OK,ok,155/155 nhãn khớp,,Cho phép dùng task.
+COCO-b1,D16-2A202603230-COCO-b1,34,OK,ok,155/155 nhãn khớp,,Cho phép dùng task.
+COCO-b2,D16-2A202603230-COCO-b2,35,OK,ok,178/178 nhãn khớp,,Cho phép dùng task.
+COCO-b3,D16-2A202603230-COCO-b3,36,OBJECT_DIFF,cao,"khớp 3/121 nhãn manifest, CVAT có 121 nhãn",,"Không khớp lỗi đã biết: khóa task, người duyệt so từng object theo chi tiết trong báo cáo."
+YOLO-b1,D16-2A202603230-YOLO-b1,37,OK,ok,35/35 nhãn khớp,,Cho phép dùng task.
+YOLO-b2,D16-2A202603230-YOLO-b2,-,MISSING,cao,không có task nào tên này trên CVAT,,Tải lại unit từ pack/; kiểm sha256 nhãn và dữ liệu khớp manifest; chạy lại ingest_check.
+YOLO-b3,D16-2A202603230-YOLO-b3,38,CLASS_MAP,cao,"hình học khớp 28/28 nhưng lớp lệch: {'person->car': 23, 'car->person': 5}",,Khóa task; đối chiếu obj.names với manifest (COCO-80); nhập lại với danh sách lớp đúng.
+VF3D-b1,D16-2A202603230-VF3D-b1,39,OK,ok,56/56 cuboid khớp,0/50 Car sai kích thước thường gặp,Cho phép dùng task.
+VF3D-b2,D16-2A202603230-VF3D-b2,40,CONVENTION_KITTI,cao,"khớp 51/51 theo chữ ký lỗi: giá trị KITTI (camera, tâm đáy, h w l, rotation_y) nằm nguyên trên task",46/46 Car sai kích thước thường gặp,"Khóa task; chạy bước đổi quy ước KITTI (camera, tâm đáy, h w l, rotation_y) -> LiDAR VF bằng calib cam01; xóa cuboid cũ; nhập lại."
+VF3D-b3,D16-2A202603230-VF3D-b3,41,DIMS_ORDER,cao,khớp 51/51 theo chữ ký lỗi: kích thước bị đọc h w l như l w h,46/46 Car sai kích thước thường gặp,Khóa task; sửa ánh xạ cột kích thước (KITTI là h w l); nhập lại; kiểm chiều dài xe > chiều cao.

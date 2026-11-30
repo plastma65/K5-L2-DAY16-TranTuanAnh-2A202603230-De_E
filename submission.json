@@ -1,0 +1,23 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "2A202603230",
+  "track": "E",
+  "status": "completed",
+  "protocol": {
+    "pool": "COCO 2017 val2017 (instances_val2017.json), tập con chọn theo nhóm ca biên, seed 16",
+    "evaluation_unit": "annotation",
+    "baseline": {
+      "name": "Chỉ đổi tên lớp (person->person, car/bus/truck->car, bicycle/motorcycle->cyclist), đổi xywh->xyxy",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Ánh xạ theo guideline v1: ghép người+xe đạp->cyclist, vùng đám đông->ignore, cắt box trong ảnh, box nhỏ->review, cộng lớp kiểm toàn vẹn nhãn (R8)",
+      "seed": null
+    },
+    "split_rule": "Cả hai cách dùng cùng tập nhãn nguồn đóng băng (work/source_subset.json, sha256 trong work/integrity.json); 12 nhãn hỏng chèn có chủ đích (seed 17) cho cả hai cách.",
+    "verification_rule": "Chốt kết quả kỳ vọng của ca biên bằng tay theo config/guideline_v1.md trước khi chạy convert.py; sha256 file kỳ vọng được khóa trong work/integrity.json; sau đó đối chiếu và vẽ box.",
+    "tolerance_px": 2,
+    "target_guideline": "config/guideline_v1.md (lớp person, cyclist, car + vùng bỏ qua)",
+    "box_coordinates": "xyxy_pixel"
+  }
+}

@@ -1,0 +1,13 @@
+source_class,target_class,action,rule,version
+person,person,converted,R1: người không điều khiển xe; box cắt trong ảnh,v1
+person,cyclist,converted,R2: người ngồi trên xe đạp; box = hợp người + xe đạp,v1
+person,,review,R4: người trên xe máy; v1 chưa có lớp motorcyclist,v1
+person (iscrowd=1),,review,"R6: vùng đám đông; ignore=true, giữ tọa độ",v1
+bicycle,,blocked,R2/R3: v1 không có lớp xe đạp; xe có người đã gộp vào cyclist,v1
+car,car,converted,R1: ô tô con; box cắt trong ảnh,v1
+car (iscrowd=1),,review,"R6: vùng đám đông; ignore=true, giữ tọa độ",v1
+motorcycle,,blocked,R5: ngoài phạm vi v1,v1
+bus,,blocked,R5: ngoài phạm vi v1; không gộp vào car,v1
+truck,,blocked,R5: ngoài phạm vi v1; không gộp vào car,v1
+* (cạnh ngắn < 10 px sau cắt),,review,R7: quá nhỏ để xác minh lớp,v1
+* (lớp lạ / box hỏng / trùng y hệt),,blocked,"R8: kiểm toàn vẹn, nghi nhãn hỏng hoặc bị chèn",v1

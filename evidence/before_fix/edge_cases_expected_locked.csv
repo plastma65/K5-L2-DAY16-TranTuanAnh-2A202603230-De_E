@@ -1,0 +1,52 @@
+annotation_id,sample_id,source_class,case_tag,width,height,src_x1,src_y1,src_x2,src_y2,clip_x1,clip_y1,clip_x2,clip_y2,union_bike_id,union_x1,union_y1,union_x2,union_y2,exp_status,exp_target_class,exp_ignore,exp_box_from,exp_x1,exp_y1,exp_x2,exp_y2,exp_reason
+ann-1302135,coco-227399,person,nguoi-xe-dap,640,482,9.7,190.3,89.7,338.4,10,190,90,338,ann-128815,10,190,90,397,converted,cyclist,false,union,,,,,đang ngồi đạp xe (TTA xem ảnh)
+ann-1266014,coco-361103,person,nguoi-xe-dap,640,427,545.4,223.8,563.7,273.6,545,224,564,274,ann-127491,536,224,564,332,converted,person,false,clip,,,,,đứng trên mặt đường (TTA xem ảnh)
+ann-1217950,coco-361103,person,nguoi-xe-dap,640,427,273.1,297.9,330.9,419.8,273,298,331,420,ann-126744,273,276,344,420,converted,cyclist,false,union,,,,,đang đạp xe (TTA xem ảnh)
+ann-473918,coco-8211,person,nguoi-xe-dap,640,459,325.9,203.2,410.5,353.8,326,203,411,354,ann-1335625,308,190,411,354,converted,person,false,clip,,,,,"ngồi dưới đất, không ngồi trên xe (TTA xem ảnh)"
+ann-205269,coco-251140,person,nguoi-xe-dap,375,500,191.4,275.0,269.3,364.6,191,275,269,365,ann-125187,172,275,354,465,converted,person,false,clip,,,,,đứng sửa xe đạp (ảnh in trên bìa sách) (TTA xem ảnh)
+ann-1329465,coco-5001,person,nguoi-xe-dap,640,480,434.8,40.9,505.6,160.6,435,41,506,161,ann-1764832,435,41,546,258,converted,person,false,clip,,,,,đứng trên mặt đường (TTA xem ảnh)
+ann-1256064,coco-350122,person,nguoi-xe-dap,640,480,369.6,307.6,444.3,474.4,370,308,444,474,ann-127339,347,308,444,475,converted,person,false,clip,,,,,"dắt xe đạp, không ngồi (TTA xem ảnh)"
+ann-216354,coco-350023,person,nguoi-xe-dap,640,480,386.5,357.1,393.1,370.1,387,357,393,370,ann-2034926,387,357,393,372,review,,false,clip,,,,,"quá nhỏ, nhìn không rõ (TTA xem ảnh)"
+ann-1317699,coco-308631,person,nguoi-xe-may,640,426,573.8,1.9,640.0,303.3,574,2,640,303,,,,,,converted,person,false,clip,,,,,"đứng, không ngồi xe máy (TTA xem ảnh)"
+ann-1304878,coco-226417,person,nguoi-xe-may,500,333,252.3,175.2,262.3,188.6,252,175,262,189,,,,,,review,,false,clip,,,,,ngồi xe máy (TTA xem ảnh)
+ann-1287370,coco-455624,person,nguoi-xe-may,640,427,391.4,123.5,413.6,158.0,391,123,414,158,,,,,,converted,person,false,clip,,,,,"đứng, không ngồi xe máy (TTA xem ảnh)"
+ann-252571,coco-457848,person,nguoi-xe-may,640,427,400.1,0.2,420.5,131.8,400,0,420,132,,,,,,converted,person,false,clip,,,,,"đứng, không ngồi xe máy (TTA xem ảnh)"
+ann-1316239,coco-136715,person,nguoi-xe-may,640,425,445.1,80.5,501.4,233.3,445,80,501,233,,,,,,review,,false,clip,,,,,ngồi xe máy (TTA xem ảnh)
+ann-1242192,coco-206487,person,nguoi-xe-may,640,480,524.6,203.9,574.5,369.9,525,204,574,370,,,,,,review,,false,clip,,,,,ngồi xe máy (TTA xem ảnh)
+ann-186174,coco-481567,person,nguoi-xe-may,640,480,243.2,92.1,384.2,281.5,243,92,384,282,,,,,,converted,person,false,clip,,,,,"đứng, không ngồi xe máy (TTA xem ảnh)"
+ann-1736038,coco-136715,person,nguoi-xe-may,640,425,376.3,92.7,425.8,131.7,376,93,426,132,,,,,,converted,person,false,clip,,,,,"đứng, không ngồi xe máy (TTA xem ảnh)"
+ann-1767883,coco-306437,bicycle,xe-dap-khong-nguoi,426,640,383.5,375.4,420.4,418.0,384,375,420,418,,,,,,blocked,,false,none,,,,,"xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)"
+ann-1334046,coco-306437,bicycle,xe-dap-khong-nguoi,426,640,88.6,375.6,157.4,416.0,89,376,157,416,,,,,,blocked,,false,none,,,,,"xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)"
+ann-1767577,coco-306437,bicycle,xe-dap-khong-nguoi,426,640,409.0,389.7,426.0,415.5,409,390,426,416,,,,,,blocked,,false,none,,,,,"xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)"
+ann-900100181542,coco-181542,person,vung-bo-qua,640,600,0,93,613,248,0,93,613,248,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100005001,coco-5001,person,vung-bo-qua,640,480,523,26,639,314,523,26,639,314,ann-1764832,500,26,639,314,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100259597,coco-259597,person,vung-bo-qua,640,312,0,32,579,237,0,32,579,237,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100133244,coco-133244,person,vung-bo-qua,640,359,1,0,639,116,1,0,639,116,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100139099,coco-139099,person,vung-bo-qua,640,453,137,85,639,203,137,85,639,203,ann-1333812,137,85,639,225,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100441553,coco-441553,person,vung-bo-qua,640,480,276,224,573,384,276,224,573,384,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100455624,coco-455624,person,vung-bo-qua,640,427,37,147,222,294,37,147,222,294,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-900100143961,coco-143961,person,vung-bo-qua,640,356,1,0,577,355,1,0,577,355,,,,,,review,,true,clip,,,,,"vùng đám đông, vùng bỏ qua (TTA xem ảnh)"
+ann-1794498,coco-480944,bus,xe-tai-bus,480,640,407.1,341.3,449.7,371.9,407,341,450,372,,,,,,blocked,,false,none,,,,,"quá mờ, bus hay xe tải đều ngoài phạm vi v1 (TTA xem ảnh)"
+ann-397680,coco-393226,truck,xe-tai-bus,640,480,507.9,190.3,636.2,279.3,508,190,636,279,,,,,,review,,false,clip,,,,,xe bán tải: guideline v1 chưa định nghĩa (không rõ car hay truck) (TTA xem ảnh)
+ann-1370411,coco-454798,truck,xe-tai-bus,640,425,567.0,150.7,625.3,165.5,567,151,625,165,,,,,,review,,false,clip,,,,,"xe 9 hoặc 16 chỗ, quá mờ: không rõ ô tô con (≤9 chỗ) hay xe khách (TTA xem ảnh)"
+ann-165101,coco-206487,bus,xe-tai-bus,640,480,1.1,143.2,453.0,320.5,1,143,453,321,,,,,,blocked,,false,none,,,,,xe buýt (TTA xem ảnh)
+ann-1371233,coco-181542,truck,xe-tai-bus,640,600,273.3,114.5,465.1,244.7,273,114,465,245,,,,,,review,,false,clip,,,,,xe bán tải: guideline v1 chưa định nghĩa (không rõ car hay truck) (TTA xem ảnh)
+ann-168219,coco-143931,bus,xe-tai-bus,640,480,0.0,0.0,638.6,472.4,0,0,639,472,,,,,,blocked,,false,none,,,,,xe buýt (TTA xem ảnh)
+ann-166995,coco-350122,bus,xe-tai-bus,640,480,2.2,143.7,327.9,278.6,2,144,328,279,,,,,,blocked,,false,none,,,,,xe buýt (TTA xem ảnh)
+ann-2171879,coco-6040,truck,xe-tai-bus,640,351,0.0,158.2,55.1,211.1,0,158,55,211,,,,,,blocked,,false,none,,,,,xe tải (TTA xem ảnh)
+ann-132002,coco-206487,car,sat-mep,640,480,0.0,209.6,239.7,479.6,0,210,240,480,,,,,,converted,car,false,clip,,,,,ô tô con sát mép (TTA xem ảnh)
+ann-1691717,coco-334555,person,sat-mep,640,426,613.4,146.0,640.0,245.0,613,146,640,245,,,,,,converted,person,false,clip,,,,,người sát mép (TTA xem ảnh)
+ann-1249482,coco-520707,person,sat-mep,640,480,0.0,143.5,98.2,473.5,0,143,98,474,,,,,,converted,person,false,clip,,,,,người sát mép (TTA xem ảnh)
+ann-1772957,coco-84170,car,sat-mep,640,480,0.7,244.5,45.8,288.6,1,245,46,289,,,,,,converted,car,false,clip,,,,,xe 9 chỗ (ô tô con ≤9 chỗ) sát mép (TTA xem ảnh)
+ann-145780,coco-78823,car,sat-mep,640,480,594.1,175.0,639.3,303.1,594,175,639,303,,,,,,converted,car,false,clip,,,,,xe sát mép (TTA xem ảnh)
+ann-1708998,coco-421060,person,sat-mep,640,418,0.0,264.8,5.8,279.4,0,265,6,279,,,,,,review,,false,clip,,,,,"không rõ, chỉ lộ một mẩu ở mép ảnh (TTA xem ảnh)"
+ann-1263638,coco-143961,person,sat-mep,640,356,584.5,125.9,639.0,352.0,585,126,639,352,,,,,,converted,person,false,clip,,,,,người sát mép (TTA xem ảnh)
+ann-358403,coco-213593,car,sat-mep,640,426,200.1,377.5,274.5,426.0,200,377,274,426,,,,,,review,,false,clip,,,,,không rõ là xe gì (TTA xem ảnh)
+ann-2014218,coco-289938,person,box-nho,640,426,361.0,216.2,367.2,242.5,361,216,367,243,,,,,,review,,false,clip,,,,,"nhận ra được người nhưng box 6x27px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-2027118,coco-289938,person,box-nho,640,426,84.7,214.2,93.3,230.9,85,214,93,231,,,,,,review,,false,clip,,,,,"nhận ra được người nhưng box 8x17px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-2021658,coco-6040,person,box-nho,640,351,139.6,197.7,145.6,210.5,140,198,146,211,,,,,,review,,false,clip,,,,,"box 6x13px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-2021584,coco-289938,person,box-nho,640,426,93.2,216.8,99.9,231.7,93,217,100,232,,,,,,review,,false,clip,,,,,"box 7x15px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-562947,coco-294695,person,box-nho,640,427,54.9,224.1,64.1,233.0,55,224,64,233,,,,,,review,,false,clip,,,,,"box 9x9px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-354725,coco-427055,car,box-nho,640,480,586.0,296.2,603.6,305.8,586,296,604,306,,,,,,review,,false,clip,,,,,"box 18x10px, không rõ là xe gì (TTA xem ảnh)"
+ann-2044394,coco-513181,car,box-nho,640,423,468.2,283.9,481.3,288.3,468,284,481,288,,,,,,review,,false,clip,,,,,"box 13x4px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"
+ann-1357895,coco-513181,car,box-nho,640,423,574.1,281.9,582.2,287.8,574,282,582,288,,,,,,review,,false,clip,,,,,"box 8x6px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)"

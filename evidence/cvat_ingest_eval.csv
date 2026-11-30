@@ -1,0 +1,10 @@
+unit_id,injected,error_type,expected_finding,baseline_flagged,tool_flagged,tool_findings,tool_diagnosis_correct
+COCO-b1,H2,duplicate,DUPLICATE,false,true,DUPLICATE|OK|OK,true
+COCO-b2,,,OK,false,false,OK,true
+COCO-b3,H3,xywh_as_xyxy,GEOMETRY_XYWH,false,true,GEOMETRY_XYWH,true
+YOLO-b1,,,OK,false,false,OK,true
+YOLO-b2,H1,skip,MISSING,false,true,MISSING,true
+YOLO-b3,H4,wrong_class_names,CLASS_MAP,false,true,CLASS_MAP,true
+VF3D-b1,,,OK,false,false,OK,true
+VF3D-b2,H5,kitti_not_converted,CONVENTION_KITTI,false,true,CONVENTION_KITTI,true
+VF3D-b3,H6,dims_hwl_as_lwh,DIMS_ORDER,false,true,DIMS_ORDER,true

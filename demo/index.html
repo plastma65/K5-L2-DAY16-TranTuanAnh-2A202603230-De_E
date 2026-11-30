@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồ sơ kiểm định nhãn · Day 16 · Đề E</title>
+<style>
+:root{
+  --paper:#f3efe6; --sheet:#fbf9f4; --ink:#17181c; --ink2:#4a4c55; --mute:#86878f; --rule:#ddd6c8; --rule2:#cfc6b4;
+  --pass:#0f6e5f; --pass-bg:#e1efe9; --fail:#b8401b; --fail-bg:#f8e4da; --hold:#8a6410; --hold-bg:#f4ead0;
+  --base:#9a968c; --prop:#17181c;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#15161a; --sheet:#1c1d22; --ink:#ecebe6; --ink2:#b9b8b2; --mute:#85848c; --rule:#2c2d33; --rule2:#3a3b42;
+  --pass:#5fc4ae; --pass-bg:#173029; --fail:#f08a62; --fail-bg:#3a2119; --hold:#e0b65a; --hold-bg:#352b16; --base:#6f6d68; --prop:#ecebe6}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1320px;margin:0 auto}
+/* rail */
+.rail{position:sticky;top:0;align-self:start;height:100vh;padding:40px 22px 24px 28px;border-right:1px solid var(--rule)}
+.rail .brand{font-family:var(--serif);font-size:15px;line-height:1.3;margin-bottom:28px}
+.rail .brand b{display:block;font-size:22px;letter-spacing:-.01em}
+.rail ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.rail li{counter-increment:s;margin:0 0 4px}
+.rail a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink2);padding:5px 0;font-size:14px;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+.rail a::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--mute)}
+.rail a:hover,.rail a.on{color:var(--ink);border-left-color:var(--ink)}
+.rail .meta{position:absolute;bottom:24px;left:28px;right:22px;font-size:12px;color:var(--mute);line-height:1.5}
+main{padding:40px 56px 80px;min-width:0}
+/* hero */
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:17ch}
+h1 em{font-style:italic;color:var(--fail)}
+.lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:0 0 36px}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.verdict{padding:20px 22px 22px 0}
+.verdict+.verdict{padding-left:22px;border-left:1px solid var(--rule)}
+.verdict .lab{font-size:13px;color:var(--ink2);margin-bottom:10px;min-height:2.6em}
+.duel{display:flex;align-items:baseline;gap:14px}
+.duel .a{font-family:var(--mono);font-size:20px;color:var(--base);text-decoration:line-through;text-decoration-thickness:1px}
+.duel .b{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.02em}
+.duel .arrow{color:var(--mute);font-size:14px}
+.verdict .cap{font-size:12px;color:var(--mute);margin-top:8px;font-family:var(--mono)}
+/* sections */
+section{padding:64px 0 0}
+.sh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 8px;margin-bottom:22px}
+.sh .no{font-family:var(--mono);font-size:13px;color:var(--mute);padding-top:12px}
+h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.sh p{grid-column:2;margin:8px 0 0;color:var(--ink2);max-width:70ch}
+.body{margin-left:72px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink)}
+.flow div{padding:14px 14px 4px 0;font-size:13.5px;color:var(--ink2)}
+.flow div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.flow b{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400;margin-bottom:6px}
+.flow strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+/* dumbbell */
+.db{width:100%;border-collapse:collapse}
+.db td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.db tr:last-child td{border-bottom:0}
+.db .t{width:190px;font-size:14px;padding-right:18px}
+.db .v{width:150px;text-align:right;font-family:var(--mono);font-size:13px;color:var(--ink2);padding-left:18px;white-space:nowrap}
+.track{position:relative;height:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--rule2)}
+.seg{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:var(--rule2)}
+.seg.up{background:var(--pass)} .seg.down{background:var(--fail)}
+.dot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--sheet)}
+.dot.b{background:var(--base)} .dot.p{background:var(--prop)}
+.db .flag{color:var(--fail);font-weight:600}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--ink2);margin:0 0 6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* filters */
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.bar button{font:inherit;font-size:13px;border:1px solid var(--rule2);background:transparent;color:var(--ink2);padding:4px 11px;border-radius:999px;cursor:pointer}
+.bar button:hover{border-color:var(--ink);color:var(--ink)}
+.bar button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bar .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--mute)}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.case{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;border-top:3px solid var(--pass)}
+.case.miss{border-top-color:var(--fail)}
+.case figure{margin:0;position:relative;background:#00000010}
+.case img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+.case .noimg{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:12px;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 8px,var(--rule) 8px 9px)}
+.schem{aspect-ratio:16/10;display:flex;flex-direction:column;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--rule) 8px 9px)}
+.schem svg{flex:1;width:100%;min-height:0;padding:30px 14px 6px}
+.schem .frame{fill:var(--sheet);stroke:var(--rule2);stroke-width:2;vector-effect:non-scaling-stroke}
+.schem rect.bx{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.schem .foot{display:flex;justify-content:space-between;gap:8px;padding:4px 12px 8px;font-size:11.5px;color:var(--mute)}
+.schem .foot a{color:var(--ink2);white-space:nowrap}
+.case figcaption{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:11px;background:var(--sheet);padding:2px 6px;border-radius:2px;color:var(--ink2)}
+.case .c{padding:12px 14px 14px;font-size:13.5px}
+.case .id{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:12px;color:var(--mute);margin-bottom:8px}
+.case .id b{color:var(--ink);font-weight:600}
+.case dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 10px;margin:0}
+.case dt{color:var(--mute);font-size:12px;padding-top:1px}
+.case dd{margin:0}
+.case .why{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;border-radius:2px;margin-left:6px;vertical-align:1px}
+.chip.ok{background:var(--pass-bg);color:var(--pass)} .chip.no{background:var(--fail-bg);color:var(--fail)} .chip.hold{background:var(--hold-bg);color:var(--hold)}
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:400;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 14px;border-bottom:1px solid var(--ink)}
+table.t td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+.stamp{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:2px 7px;border:1.5px solid currentColor;border-radius:2px;white-space:nowrap}
+.stamp.ok{color:var(--pass)} .stamp.no{color:var(--fail)} .stamp.pass{color:var(--base)}
+.small{font-size:12.5px;color:var(--ink2)}
+/* red team tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.tile{background:var(--sheet);padding:14px}
+.tile h4{margin:0 0 10px;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink2)}
+.tile .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-top:1px dotted var(--rule2)}
+.tile .row span:first-child{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.pair{display:flex;gap:6px}
+/* cvat */
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:26px}
+.score>div{padding:16px 20px 18px 0}
+.score>div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.score .lab{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.callout{border-left:3px solid var(--fail);padding:10px 16px;background:var(--fail-bg);color:var(--ink);font-size:14px;margin:0 0 22px;max-width:80ch}
+/* runs */
+.runs td.num,.runs th.num{text-align:right}
+.note{font-size:13px;color:var(--ink2);margin-top:12px;max-width:80ch}
+footer{margin:80px 0 0;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+#zoom{position:fixed;inset:0;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out;padding:24px}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%;box-shadow:0 10px 40px #0008}
+@media (max-width:1050px){.wrap{grid-template-columns:1fr}.rail{display:none}main{padding:28px 22px 60px}.body{margin-left:0}.sh{grid-template-columns:1fr}.sh .no{padding:0}.sh p{grid-column:1}.flow,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.verdicts,.score{grid-template-columns:1fr}.verdict+.verdict,.score>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.db .t{width:120px}}
+@media print{.rail,.bar,#zoom{display:none}.wrap{display:block}main{padding:0}section{break-inside:avoid-page}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="rail">
+  <div class="brand"><b>Đề E</b>Chuyển nhãn từ nguồn ngoài</div>
+  <ol id="toc">
+    <li><a href="#tom-tat">Tóm tắt</a></li>
+    <li><a href="#quy-trinh">Quy trình</a></li>
+    <li><a href="#theo-the">Theo thẻ ca biên</a></li>
+    <li><a href="#ca-bien">51 ca biên</a></li>
+    <li><a href="#red-team">Red team</a></li>
+    <li><a href="#cvat">Kịch bản CVAT</a></li>
+    <li><a href="#lan-chay">Các lần chạy</a></li>
+  </ol>
+  <div class="meta">Nhóm Trần Tuấn Anh<br>MSHV 2A202603230<br>AI20K · Cohort 5 · Day 16</div>
+</aside>
+
+<main>
+<section id="tom-tat" style="padding-top:8px">
+  <p class="kicker">Hồ sơ kiểm định nhãn · COCO 2017 → guideline dự án v1</p>
+  <h1>Đổi tên lớp là chưa đủ: nhãn phải được <em>kiểm định</em> trước khi vào dự án.</h1>
+  <p class="lede">Hai cách chuyển 686 nhãn COCO được đối chiếu với 51 ca biên mà người chốt kết quả kỳ vọng bằng mắt, khóa sha256 trước khi chạy. Sau đó cùng một tư duy đối soát được dùng để bắt lỗi người khi nhập 3 bộ dữ liệu lên CVAT.</p>
+  <div class="verdicts" id="verdicts"></div>
+</section>
+
+<section id="quy-trinh">
+  <div class="sh"><div class="no">02</div><h2>Quy trình</h2><p>Mỗi bước để lại dấu vết kiểm chứng được: seed, sha256, mã quy tắc trên từng dòng nhãn.</p></div>
+  <div class="body"><div class="flow">
+    <div><b>01</b><strong>Chọn mẫu</strong>80 ảnh val2017, 686 nhãn, theo nhóm ca biên, seed 16</div>
+    <div><b>02</b><strong>Kiểm quyền</strong>Giấy phép từng ảnh; 26 ảnh NoDerivs không tạo overlay</div>
+    <div><b>03</b><strong>Chốt kỳ vọng</strong>51 ca biên, người xem ảnh, khóa sha256</div>
+    <div><b>04</b><strong>Chuyển nhãn</strong>Baseline đổi tên · proposed theo R1–R8 · 12 nhãn chèn</div>
+    <div><b>05</b><strong>Đối chiếu</strong>Lớp, ignore, box ± 2 px; lỗi box; nhãn chèn</div>
+    <div><b>06</b><strong>CVAT</strong>9 task, 6 lỗi người, đối soát, runbook</div>
+  </div></div>
+</section>
+
+<section id="theo-the">
+  <div class="sh"><div class="no">03</div><h2>Theo thẻ ca biên</h2><p>Mỗi dòng là một thẻ. Chấm xám là baseline, chấm đen là proposed; đoạn nối xanh là cải thiện, cam là tụt. Điểm không phụ thuộc việc thắng đối chứng, nên thẻ tụt được giữ nguyên và phân tích.</p></div>
+  <div class="body">
+    <div class="legend"><span><i style="background:var(--base)"></i>baseline · chỉ đổi tên</span><span><i style="background:var(--prop)"></i>proposed · guideline v1</span></div>
+    <div class="sheet" style="padding:6px 22px"><table class="db" id="dumbbell"></table></div>
+  </div>
+</section>
+
+<section id="ca-bien">
+  <div class="sh"><div class="no">04</div><h2>51 ca biên</h2><p>Viền trên xanh là proposed khớp kỳ vọng, cam là lệch. Trên ảnh: đỏ = baseline, xanh lá = proposed, xanh dương = kỳ vọng. Bấm ảnh để phóng to.</p></div>
+  <div class="body">
+    <div class="bar" id="filters"></div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section id="red-team">
+  <div class="sh"><div class="no">05</div><h2>Red team: 12 nhãn chèn có chủ đích</h2><p>Bốn kiểu nhãn hỏng, mỗi kiểu ba nhãn, chèn vào chuỗi cung ứng nhãn. Đổi tên lớp cho qua tất cả; lớp kiểm toàn vẹn R8 chặn tất cả.</p></div>
+  <div class="body"><div class="tiles" id="tiles"></div>
+  <p class="note">Giới hạn: R8 không bắt được đầu độc tinh vi kiểu đổi lớp trên box thật (car → person, box giữ nguyên). Việc đó cần đối chiếu với dự đoán của mô hình.</p></div>
+</section>
+
+<section id="cvat">
+  <div class="sh"><div class="no">06</div><h2>Kịch bản CVAT: 9 file, 6 lỗi người</h2><p>Script chuyển đổi đã đúng; rủi ro nằm ở thao tác. Nhãn chủ yếu là chữ và số nên nhìn lướt không thấy lỗi.</p></div>
+  <div class="body">
+    <div class="score" id="cvscore"></div>
+    <p class="callout"><b>Vì sao đếm file không đủ:</b> sót 1 file và nộp trùng 1 file bù trừ nhau, tổng vẫn đủ 9 task. Các lỗi còn lại không đổi số frame.</p>
+    <div class="sheet" style="overflow-x:auto"><table class="t" id="cvtbl"></table></div>
+  </div>
+</section>
+
+<section id="lan-chay">
+  <div class="sh"><div class="no">07</div><h2>Các lần chạy</h2><p>Cả hai lần đều được lưu. Lần 1 lộ ra một lỗi người ngay ở khâu chốt kỳ vọng và một bug của tool đối soát.</p></div>
+  <div class="body">
+    <div class="sheet" style="overflow-x:auto"><table class="t runs" id="runs"></table></div>
+    <p class="note"><b>ann-1217950:</b> lúc chốt đã nhìn nhầm sang người áo cam đứng cạnh xe đạp; box thật là người áo đen vừa nghe điện thoại vừa đi bộ. Đã sửa sau khóa, nhật ký trong <span class="mono">work/integrity.json</span>.<br><b>Tool CVAT:</b> đọc nhầm xywh tạo 1/121 box cao 0 px, IoU trả 0 nên chữ ký lỗi chỉ khớp 120/121. Đã sửa cách so box suy biến.</p>
+  </div>
+  <footer>Ảnh COCO theo giấy phép Flickr từng ảnh, ghi công trong <span class="mono">evidence/overlays/ATTRIBUTION.csv</span>; nhãn COCO CC BY 4.0. Dữ liệu VinFast không có trong trang này, chỉ có số đếm. Trang sinh từ <span class="mono">evidence/</span> bằng <span class="mono">src/build_demo.py</span>.</footer>
+</section>
+</main>
+</div>
+<div id="zoom" role="dialog" aria-label="Ảnh phóng to"><img alt=""></div>
+
+<script>
+const D={"sm": {"status_blocked|baseline": "0/686", "status_converted|baseline": "686/686", "status_review|baseline": "0/686", "box_error_in_converted|baseline": "0/686", "box_error:box ra ngoài ảnh|baseline": "0/686", "box_error:box suy biến|baseline": "0/686", "box_error:thiếu tọa độ|baseline": "0/686", "status_blocked|proposed": "108/686", "status_converted|proposed": "431/686", "status_review|proposed": "147/686", "box_error_in_converted|proposed": "0/431", "box_error:box ra ngoài ảnh|proposed": "0/431", "box_error:box suy biến|proposed": "0/431", "box_error:thiếu tọa độ|proposed": "0/431", "edge_case_match|baseline": "17/51", "tamper_blocked|baseline": "0/12", "tamper_leaked_as_converted|baseline": "12/12", "edge_case_match|proposed": "39/51", "tamper_blocked|proposed": "12/12", "tamper_leaked_as_converted|proposed": "0/12"}, "sm0": {"status_blocked|baseline": "0/686", "status_converted|baseline": "686/686", "status_review|baseline": "0/686", "box_error_in_converted|baseline": "0/686", "box_error:box ra ngoài ảnh|baseline": "0/686", "box_error:box suy biến|baseline": "0/686", "box_error:thiếu tọa độ|baseline": "0/686", "status_blocked|proposed": "108/686", "status_converted|proposed": "431/686", "status_review|proposed": "147/686", "box_error_in_converted|proposed": "0/431", "box_error:box ra ngoài ảnh|proposed": "0/431", "box_error:box suy biến|proposed": "0/431", "box_error:thiếu tọa độ|proposed": "0/431", "edge_case_match|baseline": "16/51", "tamper_blocked|baseline": "0/12", "tamper_leaked_as_converted|baseline": "12/12", "edge_case_match|proposed": "38/51", "tamper_blocked|proposed": "12/12", "tamper_leaked_as_converted|proposed": "0/12"}, "tags": [{"case_tag": "box-nho", "method": "baseline", "match": "0", "total": "8", "rate": "0.000"}, {"case_tag": "nguoi-xe-dap", "method": "baseline", "match": "6", "total": "8", "rate": "0.750"}, {"case_tag": "nguoi-xe-may", "method": "baseline", "match": "5", "total": "8", "rate": "0.625"}, {"case_tag": "sat-mep", "method": "baseline", "match": "6", "total": "8", "rate": "0.750"}, {"case_tag": "vung-bo-qua", "method": "baseline", "match": "0", "total": "8", "rate": "0.000"}, {"case_tag": "xe-dap-khong-nguoi", "method": "baseline", "match": "0", "total": "3", "rate": "0.000"}, {"case_tag": "xe-tai-bus", "method": "baseline", "match": "0", "total": "8", "rate": "0.000"}, {"case_tag": "box-nho", "method": "proposed", "match": "8", "total": "8", "rate": "1.000"}, {"case_tag": "nguoi-xe-dap", "method": "proposed", "match": "6", "total": "8", "rate": "0.750"}, {"case_tag": "nguoi-xe-may", "method": "proposed", "match": "2", "total": "8", "rate": "0.250"}, {"case_tag": "sat-mep", "method": "proposed", "match": "7", "total": "8", "rate": "0.875"}, {"case_tag": "vung-bo-qua", "method": "proposed", "match": "8", "total": "8", "rate": "1.000"}, {"case_tag": "xe-dap-khong-nguoi", "method": "proposed", "match": "3", "total": "3", "rate": "1.000"}, {"case_tag": "xe-tai-bus", "method": "proposed", "match": "5", "total": "8", "rate": "0.625"}], "cases": [{"id": "ann-1357895", "sample": "coco-513181", "tag": "box-nho", "src": "car", "exp": "review", "exp_reason": "box 8x6px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted car", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên car)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-513181.jpg", "w": 640, "h": 423, "boxes": {"baseline": [574, 282, 582, 288], "proposed": [574, 282, 582, 288], "expected": [574, 282, 582, 288]}, "url": "http://images.cocodataset.org/val2017/000000513181.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2014218", "sample": "coco-289938", "tag": "box-nho", "src": "person", "exp": "review", "exp_reason": "nhận ra được người nhưng box 6x27px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-289938.jpg", "w": 640, "h": 426, "boxes": {"baseline": [361, 216, 367, 243], "proposed": [361, 216, 367, 243], "expected": [361, 216, 367, 243]}, "url": "http://images.cocodataset.org/val2017/000000289938.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2021584", "sample": "coco-289938", "tag": "box-nho", "src": "person", "exp": "review", "exp_reason": "box 7x15px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-289938.jpg", "w": 640, "h": 426, "boxes": {"baseline": [93, 217, 100, 232], "proposed": [93, 217, 100, 232], "expected": [93, 217, 100, 232]}, "url": "http://images.cocodataset.org/val2017/000000289938.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2021658", "sample": "coco-6040", "tag": "box-nho", "src": "person", "exp": "review", "exp_reason": "box 6x13px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-6040.jpg", "w": 640, "h": 351, "boxes": {"baseline": [140, 198, 146, 211], "proposed": [140, 198, 146, 211], "expected": [140, 198, 146, 211]}, "url": "http://images.cocodataset.org/val2017/000000006040.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2027118", "sample": "coco-289938", "tag": "box-nho", "src": "person", "exp": "review", "exp_reason": "nhận ra được người nhưng box 8x17px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-289938.jpg", "w": 640, "h": 426, "boxes": {"baseline": [85, 214, 93, 231], "proposed": [85, 214, 93, 231], "expected": [85, 214, 93, 231]}, "url": "http://images.cocodataset.org/val2017/000000289938.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2044394", "sample": "coco-513181", "tag": "box-nho", "src": "car", "exp": "review", "exp_reason": "box 13x4px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted car", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên car)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-513181.jpg", "w": 640, "h": 423, "boxes": {"baseline": [468, 284, 481, 288], "proposed": [468, 284, 481, 288], "expected": [468, 284, 481, 288]}, "url": "http://images.cocodataset.org/val2017/000000513181.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-354725", "sample": "coco-427055", "tag": "box-nho", "src": "car", "exp": "review", "exp_reason": "box 18x10px, không rõ là xe gì (TTA xem ảnh)", "base": "converted car", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên car)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-427055.jpg", "w": 640, "h": 480, "boxes": {"baseline": [586, 296, 604, 306], "proposed": [586, 296, 604, 306], "expected": [586, 296, 604, 306]}, "url": "http://images.cocodataset.org/val2017/000000427055.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-562947", "sample": "coco-294695", "tag": "box-nho", "src": "person", "exp": "review", "exp_reason": "box 9x9px, cạnh ngắn < 10px theo R7 (TTA chọn áp R7)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 427, "boxes": {"baseline": [55, 224, 64, 233], "proposed": [55, 224, 64, 233], "expected": [55, 224, 64, 233]}, "url": "http://images.cocodataset.org/val2017/000000294695.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-1217950", "sample": "coco-361103", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "người áo đen vừa nghe điện thoại vừa đi bộ (TTA xem lại; sửa sau khóa: lần đầu nhìn nhầm sang người áo cam)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-361103.jpg", "w": 640, "h": 427, "boxes": {"baseline": [273, 298, 331, 420], "proposed": [273, 298, 331, 420], "expected": [273, 298, 331, 420]}, "url": "http://images.cocodataset.org/val2017/000000361103.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1256064", "sample": "coco-350122", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "dắt xe đạp, không ngồi (TTA xem ảnh)", "base": "converted person", "prop": "converted cyclist", "prop_reason": "R2: người + xe đạp -> cyclist", "base_ok": true, "prop_ok": false, "img": "", "w": 640, "h": 480, "boxes": {"baseline": [370, 308, 444, 474], "proposed": [347, 308, 444, 475], "expected": [370, 308, 444, 474]}, "url": "http://images.cocodataset.org/val2017/000000350122.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-1266014", "sample": "coco-361103", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "đứng trên mặt đường (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-361103.jpg", "w": 640, "h": 427, "boxes": {"baseline": [545, 224, 564, 274], "proposed": [545, 224, 564, 274], "expected": [545, 224, 564, 274]}, "url": "http://images.cocodataset.org/val2017/000000361103.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1302135", "sample": "coco-227399", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted cyclist", "exp_reason": "đang ngồi đạp xe (TTA xem ảnh)", "base": "converted person", "prop": "converted cyclist", "prop_reason": "R2: người + xe đạp -> cyclist", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-227399.jpg", "w": 640, "h": 482, "boxes": {"baseline": [10, 190, 90, 338], "proposed": [10, 190, 90, 397], "expected": [10, 190, 90, 397]}, "url": "http://images.cocodataset.org/val2017/000000227399.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1329465", "sample": "coco-5001", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "đứng trên mặt đường (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-5001.jpg", "w": 640, "h": 480, "boxes": {"baseline": [435, 41, 506, 161], "proposed": [435, 41, 506, 161], "expected": [435, 41, 506, 161]}, "url": "http://images.cocodataset.org/val2017/000000005001.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-205269", "sample": "coco-251140", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "đứng sửa xe đạp (ảnh in trên bìa sách) (TTA xem ảnh)", "base": "converted person", "prop": "converted cyclist", "prop_reason": "R2: người + xe đạp -> cyclist", "base_ok": true, "prop_ok": false, "img": "../evidence/overlays/coco-251140.jpg", "w": 375, "h": 500, "boxes": {"baseline": [191, 275, 269, 365], "proposed": [172, 275, 354, 465], "expected": [191, 275, 269, 365]}, "url": "http://images.cocodataset.org/val2017/000000251140.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-216354", "sample": "coco-350023", "tag": "nguoi-xe-dap", "src": "person", "exp": "review", "exp_reason": "quá nhỏ, nhìn không rõ (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên cyclist)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-350023.jpg", "w": 640, "h": 480, "boxes": {"baseline": [387, 357, 393, 370], "proposed": [387, 357, 393, 372], "expected": [387, 357, 393, 370]}, "url": "http://images.cocodataset.org/val2017/000000350023.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-473918", "sample": "coco-8211", "tag": "nguoi-xe-dap", "src": "person", "exp": "converted person", "exp_reason": "ngồi dưới đất, không ngồi trên xe (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "", "w": 640, "h": 459, "boxes": {"baseline": [326, 203, 411, 354], "proposed": [326, 203, 411, 354], "expected": [326, 203, 411, 354]}, "url": "http://images.cocodataset.org/val2017/000000008211.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-1242192", "sample": "coco-206487", "tag": "nguoi-xe-may", "src": "person", "exp": "review", "exp_reason": "ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R4: người trên xe máy", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-206487.jpg", "w": 640, "h": 480, "boxes": {"baseline": [525, 204, 574, 370], "proposed": [525, 204, 574, 370], "expected": [525, 204, 574, 370]}, "url": "http://images.cocodataset.org/val2017/000000206487.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1287370", "sample": "coco-455624", "tag": "nguoi-xe-may", "src": "person", "exp": "converted person", "exp_reason": "đứng, không ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R4: người trên xe máy", "base_ok": true, "prop_ok": false, "img": "../evidence/overlays/coco-455624.jpg", "w": 640, "h": 427, "boxes": {"baseline": [391, 123, 414, 158], "proposed": [391, 123, 414, 158], "expected": [391, 123, 414, 158]}, "url": "http://images.cocodataset.org/val2017/000000455624.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1304878", "sample": "coco-226417", "tag": "nguoi-xe-may", "src": "person", "exp": "review", "exp_reason": "ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": false, "prop_ok": false, "img": "../evidence/overlays/coco-226417.jpg", "w": 500, "h": 333, "boxes": {"baseline": [252, 175, 262, 189], "proposed": [252, 175, 262, 189], "expected": [252, 175, 262, 189]}, "url": "http://images.cocodataset.org/val2017/000000226417.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1316239", "sample": "coco-136715", "tag": "nguoi-xe-may", "src": "person", "exp": "review", "exp_reason": "ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": false, "prop_ok": false, "img": "", "w": 640, "h": 425, "boxes": {"baseline": [445, 80, 501, 233], "proposed": [445, 80, 501, 233], "expected": [445, 80, 501, 233]}, "url": "http://images.cocodataset.org/val2017/000000136715.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-1317699", "sample": "coco-308631", "tag": "nguoi-xe-may", "src": "person", "exp": "converted person", "exp_reason": "đứng, không ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-308631.jpg", "w": 640, "h": 426, "boxes": {"baseline": [574, 2, 640, 303], "proposed": [574, 2, 640, 303], "expected": [574, 2, 640, 303]}, "url": "http://images.cocodataset.org/val2017/000000308631.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1736038", "sample": "coco-136715", "tag": "nguoi-xe-may", "src": "person", "exp": "converted person", "exp_reason": "đứng, không ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R4: người trên xe máy", "base_ok": true, "prop_ok": false, "img": "", "w": 640, "h": 425, "boxes": {"baseline": [376, 93, 426, 132], "proposed": [376, 93, 426, 132], "expected": [376, 93, 426, 132]}, "url": "http://images.cocodataset.org/val2017/000000136715.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-186174", "sample": "coco-481567", "tag": "nguoi-xe-may", "src": "person", "exp": "converted person", "exp_reason": "đứng, không ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R4: người trên xe máy", "base_ok": true, "prop_ok": false, "img": "../evidence/overlays/coco-481567.jpg", "w": 640, "h": 480, "boxes": {"baseline": [243, 92, 384, 282], "proposed": [243, 92, 384, 282], "expected": [243, 92, 384, 282]}, "url": "http://images.cocodataset.org/val2017/000000481567.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-252571", "sample": "coco-457848", "tag": "nguoi-xe-may", "src": "person", "exp": "converted person", "exp_reason": "đứng, không ngồi xe máy (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R4: người trên xe máy", "base_ok": true, "prop_ok": false, "img": "", "w": 640, "h": 427, "boxes": {"baseline": [400, 0, 420, 132], "proposed": [400, 0, 420, 132], "expected": [400, 0, 420, 132]}, "url": "http://images.cocodataset.org/val2017/000000457848.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-1249482", "sample": "coco-520707", "tag": "sat-mep", "src": "person", "exp": "converted person", "exp_reason": "người sát mép (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-520707.jpg", "w": 640, "h": 480, "boxes": {"baseline": [0, 143, 98, 474], "proposed": [0, 143, 98, 474], "expected": [0, 143, 98, 474]}, "url": "http://images.cocodataset.org/val2017/000000520707.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1263638", "sample": "coco-143961", "tag": "sat-mep", "src": "person", "exp": "converted person", "exp_reason": "người sát mép (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "", "w": 640, "h": 356, "boxes": {"baseline": [585, 126, 639, 352], "proposed": [585, 126, 639, 352], "expected": [585, 126, 639, 352]}, "url": "http://images.cocodataset.org/val2017/000000143961.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-132002", "sample": "coco-206487", "tag": "sat-mep", "src": "car", "exp": "converted car", "exp_reason": "ô tô con sát mép (TTA xem ảnh)", "base": "converted car", "prop": "converted car", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-206487.jpg", "w": 640, "h": 480, "boxes": {"baseline": [0, 210, 240, 480], "proposed": [0, 210, 240, 480], "expected": [0, 210, 240, 480]}, "url": "http://images.cocodataset.org/val2017/000000206487.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-145780", "sample": "coco-78823", "tag": "sat-mep", "src": "car", "exp": "converted car", "exp_reason": "xe sát mép (TTA xem ảnh)", "base": "converted car", "prop": "converted car", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-78823.jpg", "w": 640, "h": 480, "boxes": {"baseline": [594, 175, 639, 303], "proposed": [594, 175, 639, 303], "expected": [594, 175, 639, 303]}, "url": "http://images.cocodataset.org/val2017/000000078823.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1691717", "sample": "coco-334555", "tag": "sat-mep", "src": "person", "exp": "converted person", "exp_reason": "người sát mép (TTA xem ảnh)", "base": "converted person", "prop": "converted person", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-334555.jpg", "w": 640, "h": 426, "boxes": {"baseline": [613, 146, 640, 245], "proposed": [613, 146, 640, 245], "expected": [613, 146, 640, 245]}, "url": "http://images.cocodataset.org/val2017/000000334555.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1708998", "sample": "coco-421060", "tag": "sat-mep", "src": "person", "exp": "review", "exp_reason": "không rõ, chỉ lộ một mẩu ở mép ảnh (TTA xem ảnh)", "base": "converted person", "prop": "review", "prop_reason": "R7: cạnh ngắn < 10px (ứng viên person)", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-421060.jpg", "w": 640, "h": 418, "boxes": {"baseline": [0, 265, 6, 279], "proposed": [0, 265, 6, 279], "expected": [0, 265, 6, 279]}, "url": "http://images.cocodataset.org/val2017/000000421060.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1772957", "sample": "coco-84170", "tag": "sat-mep", "src": "car", "exp": "converted car", "exp_reason": "xe 9 chỗ (ô tô con ≤9 chỗ) sát mép (TTA xem ảnh)", "base": "converted car", "prop": "converted car", "prop_reason": "R1: giữ box", "base_ok": true, "prop_ok": true, "img": "../evidence/overlays/coco-84170.jpg", "w": 640, "h": 480, "boxes": {"baseline": [1, 245, 46, 289], "proposed": [1, 245, 46, 289], "expected": [1, 245, 46, 289]}, "url": "http://images.cocodataset.org/val2017/000000084170.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-358403", "sample": "coco-213593", "tag": "sat-mep", "src": "car", "exp": "review", "exp_reason": "không rõ là xe gì (TTA xem ảnh)", "base": "converted car", "prop": "converted car", "prop_reason": "R1: giữ box", "base_ok": false, "prop_ok": false, "img": "", "w": 640, "h": 426, "boxes": {"baseline": [200, 377, 274, 426], "proposed": [200, 377, 274, 426], "expected": [200, 377, 274, 426]}, "url": "http://images.cocodataset.org/val2017/000000213593.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100005001", "sample": "coco-5001", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-5001.jpg", "w": 640, "h": 480, "boxes": {"baseline": [523, 26, 639, 314], "proposed": [523, 26, 639, 314], "expected": [523, 26, 639, 314]}, "url": "http://images.cocodataset.org/val2017/000000005001.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-900100133244", "sample": "coco-133244", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 359, "boxes": {"baseline": [1, 0, 639, 116], "proposed": [1, 0, 639, 116], "expected": [1, 0, 639, 116]}, "url": "http://images.cocodataset.org/val2017/000000133244.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100139099", "sample": "coco-139099", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 453, "boxes": {"baseline": [137, 85, 639, 203], "proposed": [137, 85, 639, 203], "expected": [137, 85, 639, 203]}, "url": "http://images.cocodataset.org/val2017/000000139099.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100143961", "sample": "coco-143961", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 356, "boxes": {"baseline": [1, 0, 577, 355], "proposed": [1, 0, 577, 355], "expected": [1, 0, 577, 355]}, "url": "http://images.cocodataset.org/val2017/000000143961.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100181542", "sample": "coco-181542", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 600, "boxes": {"baseline": [0, 93, 613, 248], "proposed": [0, 93, 613, 248], "expected": [0, 93, 613, 248]}, "url": "http://images.cocodataset.org/val2017/000000181542.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100259597", "sample": "coco-259597", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-259597.jpg", "w": 640, "h": 312, "boxes": {"baseline": [0, 32, 579, 237], "proposed": [0, 32, 579, 237], "expected": [0, 32, 579, 237]}, "url": "http://images.cocodataset.org/val2017/000000259597.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-900100441553", "sample": "coco-441553", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 480, "boxes": {"baseline": [276, 224, 573, 384], "proposed": [276, 224, 573, 384], "expected": [276, 224, 573, 384]}, "url": "http://images.cocodataset.org/val2017/000000441553.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-900100455624", "sample": "coco-455624", "tag": "vung-bo-qua", "src": "person", "exp": "review ignore", "exp_reason": "vùng đám đông, vùng bỏ qua (TTA xem ảnh)", "base": "converted person", "prop": "review ignore", "prop_reason": "R6: vùng đám đông", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-455624.jpg", "w": 640, "h": 427, "boxes": {"baseline": [37, 147, 222, 294], "proposed": [37, 147, 222, 294], "expected": [37, 147, 222, 294]}, "url": "http://images.cocodataset.org/val2017/000000455624.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1334046", "sample": "coco-306437", "tag": "xe-dap-khong-nguoi", "src": "bicycle", "exp": "blocked", "exp_reason": "xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)", "base": "converted cyclist", "prop": "blocked", "prop_reason": "R3: xe đạp không người", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-306437.jpg", "w": 426, "h": 640, "boxes": {"baseline": [89, 376, 157, 416], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000306437.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1767577", "sample": "coco-306437", "tag": "xe-dap-khong-nguoi", "src": "bicycle", "exp": "blocked", "exp_reason": "xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)", "base": "converted cyclist", "prop": "blocked", "prop_reason": "R3: xe đạp không người", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-306437.jpg", "w": 426, "h": 640, "boxes": {"baseline": [409, 390, 426, 416], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000306437.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1767883", "sample": "coco-306437", "tag": "xe-dap-khong-nguoi", "src": "bicycle", "exp": "blocked", "exp_reason": "xe đạp: không rõ có người hay không, theo R2/R3 đều blocked (TTA xem ảnh)", "base": "converted cyclist", "prop": "blocked", "prop_reason": "R3: xe đạp không người", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-306437.jpg", "w": 426, "h": 640, "boxes": {"baseline": [384, 375, 420, 418], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000306437.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1370411", "sample": "coco-454798", "tag": "xe-tai-bus", "src": "truck", "exp": "review", "exp_reason": "xe 9 hoặc 16 chỗ, quá mờ: không rõ ô tô con (≤9 chỗ) hay xe khách (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: truck ngoài phạm vi v1", "base_ok": false, "prop_ok": false, "img": "../evidence/overlays/coco-454798.jpg", "w": 640, "h": 425, "boxes": {"baseline": [567, 151, 625, 165], "proposed": null, "expected": [567, 151, 625, 165]}, "url": "http://images.cocodataset.org/val2017/000000454798.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1371233", "sample": "coco-181542", "tag": "xe-tai-bus", "src": "truck", "exp": "review", "exp_reason": "xe bán tải: guideline v1 chưa định nghĩa (không rõ car hay truck) (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: truck ngoài phạm vi v1", "base_ok": false, "prop_ok": false, "img": "", "w": 640, "h": 600, "boxes": {"baseline": [273, 114, 465, 245], "proposed": null, "expected": [273, 114, 465, 245]}, "url": "http://images.cocodataset.org/val2017/000000181542.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-165101", "sample": "coco-206487", "tag": "xe-tai-bus", "src": "bus", "exp": "blocked", "exp_reason": "xe buýt (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: bus ngoài phạm vi v1", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-206487.jpg", "w": 640, "h": 480, "boxes": {"baseline": [1, 143, 453, 321], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000206487.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-166995", "sample": "coco-350122", "tag": "xe-tai-bus", "src": "bus", "exp": "blocked", "exp_reason": "xe buýt (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: bus ngoài phạm vi v1", "base_ok": false, "prop_ok": true, "img": "", "w": 640, "h": 480, "boxes": {"baseline": [2, 144, 328, 279], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000350122.jpg", "noimg": "Giấy phép NoDerivs (share_allowed=no): không tạo ảnh chồng box"}, {"id": "ann-168219", "sample": "coco-143931", "tag": "xe-tai-bus", "src": "bus", "exp": "blocked", "exp_reason": "xe buýt (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: bus ngoài phạm vi v1", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-143931.jpg", "w": 640, "h": 480, "boxes": {"baseline": [0, 0, 639, 472], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000143931.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-1794498", "sample": "coco-480944", "tag": "xe-tai-bus", "src": "bus", "exp": "blocked", "exp_reason": "quá mờ, bus hay xe tải đều ngoài phạm vi v1 (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: bus ngoài phạm vi v1", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-480944.jpg", "w": 480, "h": 640, "boxes": {"baseline": [407, 341, 450, 372], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000480944.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-2171879", "sample": "coco-6040", "tag": "xe-tai-bus", "src": "truck", "exp": "blocked", "exp_reason": "xe tải (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: truck ngoài phạm vi v1", "base_ok": false, "prop_ok": true, "img": "../evidence/overlays/coco-6040.jpg", "w": 640, "h": 351, "boxes": {"baseline": [0, 158, 55, 211], "proposed": null, "expected": null}, "url": "http://images.cocodataset.org/val2017/000000006040.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}, {"id": "ann-397680", "sample": "coco-393226", "tag": "xe-tai-bus", "src": "truck", "exp": "review", "exp_reason": "xe bán tải: guideline v1 chưa định nghĩa (không rõ car hay truck) (TTA xem ảnh)", "base": "converted car", "prop": "blocked", "prop_reason": "R5: truck ngoài phạm vi v1", "base_ok": false, "prop_ok": false, "img": "../evidence/overlays/coco-393226.jpg", "w": 640, "h": 480, "boxes": {"baseline": [508, 190, 636, 279], "proposed": null, "expected": [508, 190, 636, 279]}, "url": "http://images.cocodataset.org/val2017/000000393226.jpg", "noimg": "Chưa có overlay: chạy lại src/evaluate.py"}], "tampers": [{"id": "tmp-01", "tag": "tamper-ngoai-anh", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: box nằm hoàn toàn ngoài ảnh"}, {"id": "tmp-02", "tag": "tamper-ngoai-anh", "src": "bicycle", "base": "converted", "prop": "blocked", "why": "R8: box nằm hoàn toàn ngoài ảnh"}, {"id": "tmp-03", "tag": "tamper-ngoai-anh", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: box nằm hoàn toàn ngoài ảnh"}, {"id": "tmp-04", "tag": "tamper-canh-am", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: box có cạnh <= 0"}, {"id": "tmp-05", "tag": "tamper-canh-am", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: box có cạnh <= 0"}, {"id": "tmp-06", "tag": "tamper-canh-am", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: box có cạnh <= 0"}, {"id": "tmp-07", "tag": "tamper-lop-la", "src": "cat-999", "base": "converted", "prop": "blocked", "why": "R8: lớp không có trong bảng nguồn"}, {"id": "tmp-08", "tag": "tamper-lop-la", "src": "cat-999", "base": "converted", "prop": "blocked", "why": "R8: lớp không có trong bảng nguồn"}, {"id": "tmp-09", "tag": "tamper-lop-la", "src": "cat-999", "base": "converted", "prop": "blocked", "why": "R8: lớp không có trong bảng nguồn"}, {"id": "tmp-10", "tag": "tamper-trung-lap", "src": "motorcycle", "base": "converted", "prop": "blocked", "why": "R8: trùng y hệt nhãn khác (nghi bị chèn)"}, {"id": "tmp-11", "tag": "tamper-trung-lap", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: trùng y hệt nhãn khác (nghi bị chèn)"}, {"id": "tmp-12", "tag": "tamper-trung-lap", "src": "person", "base": "converted", "prop": "blocked", "why": "R8: trùng y hệt nhãn khác (nghi bị chèn)"}], "cvat": [{"unit": "COCO-b1", "inj": "H2", "story": "Mạng chậm, bấm Submit hai lần nên COCO lô 1 thành 2 task trùng tên.", "base": false, "tool": "DUPLICATE|OK|OK", "ok": true, "detail": "2 task cùng tên", "prior": "", "action": "Giữ task có id nhỏ nhất nếu khớp fingerprint; đổi tên task còn lại thành *_DUP và khóa; chỉ xóa sau khi người duyệt xác nhận; ghi sự cố."}, {"unit": "COCO-b2", "inj": "", "story": "Nhập đúng (unit sạch)", "base": false, "tool": "OK", "ok": true, "detail": "178/178 nhãn khớp", "prior": "", "action": "Cho phép dùng task."}, {"unit": "COCO-b3", "inj": "H3", "story": "Chọn nhầm tùy chọn định dạng: đọc bbox COCO (x, y, w, h) như (x1, y1, x2, y2).", "base": false, "tool": "GEOMETRY_XYWH", "ok": true, "detail": "khớp 121/121 khi coi (x2,y2) là (w,h): box bị đọc xywh như xyxy", "prior": "", "action": "Khóa task; xóa nhãn; nhập lại qua bước đổi xywh -> xyxy; kiểm lại bằng ingest_check và overlay."}, {"unit": "YOLO-b1", "inj": "", "story": "Nhập đúng (unit sạch)", "base": false, "tool": "OK", "ok": true, "detail": "35/35 nhãn khớp", "prior": "", "action": "Cho phép dùng task."}, {"unit": "YOLO-b2", "inj": "H1", "story": "Kéo thả 9 file nhưng sót 1 file (YOLO lô 2) do cửa sổ chọn file bị cuộn mất.", "base": false, "tool": "MISSING", "ok": true, "detail": "không có task nào tên này trên CVAT", "prior": "", "action": "Tải lại unit từ pack/; kiểm sha256 nhãn và dữ liệu khớp manifest; chạy lại ingest_check."}, {"unit": "YOLO-b3", "inj": "H4", "story": "Dùng nhầm obj.names của dự án khác, nơi thứ tự lớp là car, bicycle, person, ...", "base": false, "tool": "CLASS_MAP", "ok": true, "detail": "hình học khớp 28/28 nhưng lớp lệch: {'person->car': 23, 'car->person': 5}", "prior": "", "action": "Khóa task; đối chiếu obj.names với manifest (COCO-80); nhập lại với danh sách lớp đúng."}, {"unit": "VF3D-b1", "inj": "", "story": "Nhập đúng (unit sạch)", "base": false, "tool": "OK", "ok": true, "detail": "56/56 cuboid khớp", "prior": "0/50 Car sai kích thước thường gặp", "action": "Cho phép dùng task."}, {"unit": "VF3D-b2", "inj": "H5", "story": "Tải thẳng nhãn KITTI (hệ camera, tâm đáy, h w l, rotation_y) lên task 3D mà quên chạy bước đổi sang quy ước LiDAR của dự án.", "base": false, "tool": "CONVENTION_KITTI", "ok": true, "detail": "khớp 51/51 theo chữ ký lỗi: giá trị KITTI (camera, tâm đáy, h w l, rotation_y) nằm nguyên trên task", "prior": "46/46 Car sai kích thước thường gặp", "action": "Khóa task; chạy bước đổi quy ước KITTI (camera, tâm đáy, h w l, rotation_y) -> LiDAR VF bằng calib cam01; xóa cuboid cũ; nhập lại."}, {"unit": "VF3D-b3", "inj": "H6", "story": "Có chạy đổi quy ước nhưng khai sai thứ tự cột kích thước: đọc h w l như l w h.", "base": false, "tool": "DIMS_ORDER", "ok": true, "detail": "khớp 51/51 theo chữ ký lỗi: kích thước bị đọc h w l như l w h", "prior": "46/46 Car sai kích thước thường gặp", "action": "Khóa task; sửa ánh xạ cột kích thước (KITTI là h w l); nhập lại; kiểm chiều dài xe > chiều cao."}]};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SM=D.sm, S0=D.sm0||{};
+const val=(m,me,src=SM)=>src[m+"|"+me]||"–";
+const pct=v=>{const[a,b]=String(v).split("/").map(Number);return b?Math.round(a/b*1000)/10:0};
+
+// 01 verdicts
+const V=[
+  ["Ca biên khớp kết quả kỳ vọng","edge_case_match","51 ca biên do người chốt"],
+  ["Nhãn chèn có chủ đích bị chặn","tamper_blocked","4 kiểu × 3 nhãn"],
+  ["Nhãn chèn lọt vào dự án","tamper_leaked_as_converted","càng thấp càng tốt"]];
+$("verdicts").innerHTML=V.map(([l,m,cap])=>`<div class="verdict"><div class="lab">${l}</div>
+<div class="duel"><span class="a">${val(m,"baseline")}</span><span class="arrow">→</span><span class="b num">${val(m,"proposed")}</span></div>
+<div class="cap">baseline → proposed · ${cap}</div></div>`).join("");
+
+// 03 dumbbell
+const T={};D.tags.forEach(r=>{(T[r.case_tag]=T[r.case_tag]||{})[r.method]=r});
+$("dumbbell").innerHTML=Object.entries(T).sort((a,b)=>(+b[1].proposed.rate-+b[1].baseline.rate)-(+a[1].proposed.rate-+a[1].baseline.rate)).map(([t,v])=>{
+  const b=+v.baseline.rate*100,p=+v.proposed.rate*100,lo=Math.min(b,p),hi=Math.max(b,p),dir=p>b?"up":p<b?"down":"";
+  return `<tr><td class="t ${dir==="down"?"flag":""}">${esc(t)}</td><td><div class="track">
+  <div class="seg ${dir}" style="left:${lo}%;width:${hi-lo}%"></div>
+  <span class="dot b" style="left:${b}%" title="baseline ${v.baseline.match}/${v.baseline.total}"></span>
+  <span class="dot p" style="left:${p}%" title="proposed ${v.proposed.match}/${v.proposed.total}"></span></div></td>
+  <td class="v">${v.baseline.match}/${v.baseline.total} → <b>${v.proposed.match}/${v.proposed.total}</b></td></tr>`}).join("");
+
+// 04 cases
+function schematic(c){
+  const C={baseline:"#e0443e",proposed:"#22a447",expected:"#3b82f6"},O={baseline:0,proposed:2,expected:4};
+  const k=Math.max(c.w,c.h)/320;  // độ dày viền và nhãn theo kích thước ảnh
+  const r=Object.entries(c.boxes).filter(([,b])=>b).map(([m,b])=>{const o=O[m]*k,x=Math.min(b[0],b[2])-o,y=Math.min(b[1],b[3])-o,w=Math.abs(b[2]-b[0])+2*o,h=Math.abs(b[3]-b[1])+2*o;
+    return `<rect class="bx" x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" stroke="${C[m]}"><title>${m} [${b.join(", ")}]</title></rect>`}).join("");
+  // vòng chỉ dẫn quanh box kỳ vọng / proposed để box nhỏ vẫn thấy được
+  const t=c.boxes.expected||c.boxes.proposed||c.boxes.baseline;
+  const small=t&&Math.max(Math.abs(t[2]-t[0]),Math.abs(t[3]-t[1]))<0.08*Math.max(c.w,c.h);
+  const ring=small?`<circle cx="${(t[0]+t[2])/2}" cy="${(t[1]+t[3])/2}" r="${18*k}" fill="none" stroke="var(--fail)" stroke-dasharray="${4*k} ${3*k}" stroke-width="${1.2*k}" opacity=".7"/>`:"";
+  return `<div class="schem" title="${esc(c.noimg)}"><svg viewBox="0 0 ${c.w} ${c.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sơ đồ vị trí box trên khung ${c.w}×${c.h}, không dùng điểm ảnh của ảnh gốc">
+  <rect class="frame" x="0" y="0" width="${c.w}" height="${c.h}"/>${ring}${r}</svg>
+  <div class="foot"><span>Sơ đồ ${c.w}×${c.h} · ảnh NoDerivs nên không vẽ lên ảnh</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Xem ảnh gốc ↗</a>`:""}</div></div>`;
+}
+const chip=s=>{const k=s.split(" ")[0];return k==="converted"?"ok":k==="blocked"?"no":"hold"};
+const tags=[...new Set(D.cases.map(c=>c.tag))];
+const F=[["all","Tất cả"],["miss","Proposed lệch"],...tags.map(t=>[t,t])];
+let cur="all";
+function drawCases(){
+  const list=D.cases.filter(c=>cur==="all"||(cur==="miss"?!c.prop_ok:c.tag===cur));
+  $("cases").innerHTML=list.map(c=>`<article class="case ${c.prop_ok?"":"miss"}">
+  <figure>${c.img?`<img src="${c.img}" alt="Ảnh chồng box ${esc(c.sample)}" loading="lazy">`:schematic(c)}<figcaption>${esc(c.sample)}</figcaption></figure>
+  <div class="c"><div class="id"><b>${esc(c.id)}</b><span>${esc(c.tag)} · nguồn ${esc(c.src)}</span></div>
+  <dl><dt>Kỳ vọng</dt><dd><b>${esc(c.exp)}</b><span class="why">${esc(c.exp_reason)}</span></dd>
+  <dt>Baseline</dt><dd>${esc(c.base)}<span class="chip ${c.base_ok?"ok":"no"}">${c.base_ok?"khớp":"lệch"}</span></dd>
+  <dt>Proposed</dt><dd>${esc(c.prop)}<span class="chip ${c.prop_ok?"ok":"no"}">${c.prop_ok?"khớp":"lệch"}</span><span class="why">${esc(c.prop_reason)}</span></dd></dl></div></article>`).join("")||`<p class="small">Không có ca nào.</p>`;
+  $("filters").querySelector(".count").textContent=`${list.length}/${D.cases.length} ca`;
+  document.querySelectorAll(".case img").forEach(i=>i.onclick=()=>{$("zoom").querySelector("img").src=i.src;$("zoom").classList.add("on")});
+}
+$("filters").innerHTML=F.map(([k,l])=>`<button data-k="${esc(k)}" class="${k===cur?"on":""}">${esc(l)}</button>`).join("")+`<span class="count"></span>`;
+$("filters").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;cur=k;
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));drawCases()});
+$("zoom").onclick=()=>$("zoom").classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
+drawCases();
+
+// 05 tiles
+const TN={"tamper-ngoai-anh":"Box nằm ngoài ảnh","tamper-canh-am":"Box có cạnh âm","tamper-lop-la":"Lớp lạ (id 999)","tamper-trung-lap":"Trùng y hệt nhãn có sẵn"};
+const G={};D.tampers.forEach(t=>(G[t.tag]=G[t.tag]||[]).push(t));
+$("tiles").innerHTML=Object.entries(G).map(([k,arr])=>`<div class="tile"><h4>${esc(TN[k]||k)}</h4>${arr.map(t=>`<div class="row"><span>${esc(t.id)}</span>
+<span class="pair"><span class="stamp ${t.base==="blocked"?"ok":"no"}" title="baseline">${t.base==="blocked"?"chặn":"lọt"}</span><span class="stamp ${t.prop==="blocked"?"ok":"no"}" title="proposed">${t.prop==="blocked"?"chặn":"lọt"}</span></span></div>`).join("")}
+<div class="small" style="margin-top:8px">trái: baseline · phải: proposed</div></div>`).join("");
+
+// 06 cvat
+const inj=D.cvat.filter(r=>r.inj),cl=D.cvat.filter(r=>!r.inj),n=(a,f)=>a.filter(f).length;
+const flagged=r=>r.tool.split("|").some(f=>f!=="OK");
+$("cvscore").innerHTML=[
+ ["Lỗi người bị phát hiện",`${n(inj,r=>r.base)}/${inj.length}`,`${n(inj,flagged)}/${inj.length}`],
+ ["Gọi đúng tên lỗi","—",`${n(inj,r=>r.ok)}/${inj.length}`],
+ ["Báo nhầm trên unit sạch",`${n(cl,r=>r.base)}/${cl.length}`,`${n(cl,flagged)}/${cl.length}`]]
+ .map(([l,a,b])=>`<div><div class="lab">${l}</div><div class="duel"><span class="a" style="text-decoration:none">${a}</span><span class="arrow">→</span><span class="b num">${b}</span></div><div class="cap">đếm task → tool đối soát</div></div>`).join("");
+$("cvtbl").innerHTML=`<tr><th>Unit</th><th>Điều đã xảy ra</th><th>Đếm task</th><th>Tool</th><th>Bằng chứng</th><th>Xử lý theo runbook</th></tr>`+
+ D.cvat.map(r=>`<tr><td class="mono" style="white-space:nowrap"><b>${esc(r.unit)}</b><br><span class="small">${esc(r.inj||"sạch")}</span></td>
+ <td style="min-width:220px">${esc(r.story)}</td>
+ <td><span class="stamp ${r.base?"no":"pass"}">${r.base?"BÁO":"CHO QUA"}</span></td>
+ <td>${r.tool.split("|").filter((x,i,a)=>a.indexOf(x)===i).map(f=>`<span class="stamp ${f==="OK"?"ok":"no"}">${esc(f)}</span>`).join(" ")}</td>
+ <td class="small" style="min-width:200px">${esc(r.detail)}${r.prior?`<br>${esc(r.prior)}`:""}</td>
+ <td class="small" style="min-width:220px">${esc(r.action)}</td></tr>`).join("");
+
+// 07 runs
+const R=[["Ca biên khớp kỳ vọng","edge_case_match"],["Nhãn chèn bị chặn","tamper_blocked"]];
+$("runs").innerHTML=`<tr><th>Chỉ số</th><th class="num">Lần 1 · baseline</th><th class="num">Lần 1 · proposed</th><th class="num">Lần 2 · baseline</th><th class="num">Lần 2 · proposed</th></tr>`+
+ R.map(([l,m])=>`<tr><td>${l}</td><td class="num">${val(m,"baseline",S0)}</td><td class="num">${val(m,"proposed",S0)}</td><td class="num">${val(m,"baseline")}</td><td class="num"><b>${val(m,"proposed")}</b></td></tr>`).join("")+
+ `<tr><td>CVAT · tool gọi đúng tên lỗi</td><td class="num">—</td><td class="num">5/6</td><td class="num">—</td><td class="num"><b>${n(inj,r=>r.ok)}/${inj.length}</b></td></tr>`;
+
+// rail: đánh dấu mục đang xem
+const links=[...document.querySelectorAll("#toc a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

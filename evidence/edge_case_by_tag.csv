@@ -1,0 +1,15 @@
+case_tag,method,match,total,rate
+box-nho,baseline,0,8,0.000
+nguoi-xe-dap,baseline,6,8,0.750
+nguoi-xe-may,baseline,5,8,0.625
+sat-mep,baseline,6,8,0.750
+vung-bo-qua,baseline,0,8,0.000
+xe-dap-khong-nguoi,baseline,0,3,0.000
+xe-tai-bus,baseline,0,8,0.000
+box-nho,proposed,8,8,1.000
+nguoi-xe-dap,proposed,6,8,0.750
+nguoi-xe-may,proposed,2,8,0.250
+sat-mep,proposed,7,8,0.875
+vung-bo-qua,proposed,8,8,1.000
+xe-dap-khong-nguoi,proposed,3,3,1.000
+xe-tai-bus,proposed,5,8,0.625

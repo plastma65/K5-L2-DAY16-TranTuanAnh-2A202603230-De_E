@@ -1,0 +1,25 @@
+{
+ "task_prefix": "D16-2A202603230",
+ "story": "Một người vận hành nhập 9 file nhãn (3 bộ x 3 lô) từ nguồn ngoài lên CVAT local của dự án. Các script chuyển đổi đã được kiểm thử; lỗi đến từ thao tác của con người.",
+ "human_errors": [
+  {"id": "H1", "unit": "YOLO-b2", "type": "skip",
+   "story": "Kéo thả 9 file nhưng sót 1 file (YOLO lô 2) do cửa sổ chọn file bị cuộn mất.",
+   "expected_finding": "MISSING"},
+  {"id": "H2", "unit": "COCO-b1", "type": "duplicate",
+   "story": "Mạng chậm, bấm Submit hai lần nên COCO lô 1 thành 2 task trùng tên.",
+   "expected_finding": "DUPLICATE"},
+  {"id": "H3", "unit": "COCO-b3", "type": "xywh_as_xyxy",
+   "story": "Chọn nhầm tùy chọn định dạng: đọc bbox COCO (x, y, w, h) như (x1, y1, x2, y2).",
+   "expected_finding": "GEOMETRY_XYWH"},
+  {"id": "H4", "unit": "YOLO-b3", "type": "wrong_class_names",
+   "story": "Dùng nhầm obj.names của dự án khác, nơi thứ tự lớp là car, bicycle, person, ...",
+   "expected_finding": "CLASS_MAP"},
+  {"id": "H5", "unit": "VF3D-b2", "type": "kitti_not_converted",
+   "story": "Tải thẳng nhãn KITTI (hệ camera, tâm đáy, h w l, rotation_y) lên task 3D mà quên chạy bước đổi sang quy ước LiDAR của dự án.",
+   "expected_finding": "CONVENTION_KITTI"},
+  {"id": "H6", "unit": "VF3D-b3", "type": "dims_hwl_as_lwh",
+   "story": "Có chạy đổi quy ước nhưng khai sai thứ tự cột kích thước: đọc h w l như l w h.",
+   "expected_finding": "DIMS_ORDER"}
+ ],
+ "wrong_class_names_order": ["car", "bicycle", "person"]
+}

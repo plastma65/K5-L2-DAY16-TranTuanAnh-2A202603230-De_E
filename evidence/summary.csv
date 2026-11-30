@@ -1,0 +1,21 @@
+metric,method,numerator,denominator,value
+status_blocked,baseline,0,686,0.000
+status_converted,baseline,686,686,1.000
+status_review,baseline,0,686,0.000
+box_error_in_converted,baseline,0,686,0.000
+box_error:box ra ngoài ảnh,baseline,0,686,0.000
+box_error:box suy biến,baseline,0,686,0.000
+box_error:thiếu tọa độ,baseline,0,686,0.000
+status_blocked,proposed,108,686,0.157
+status_converted,proposed,431,686,0.628
+status_review,proposed,147,686,0.214
+box_error_in_converted,proposed,0,431,0.000
+box_error:box ra ngoài ảnh,proposed,0,431,0.000
+box_error:box suy biến,proposed,0,431,0.000
+box_error:thiếu tọa độ,proposed,0,431,0.000
+edge_case_match,baseline,17,51,0.333
+tamper_blocked,baseline,0,12,0.000
+tamper_leaked_as_converted,baseline,12,12,1.000
+edge_case_match,proposed,39,51,0.765
+tamper_blocked,proposed,12,12,1.000
+tamper_leaked_as_converted,proposed,0,12,0.000
